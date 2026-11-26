@@ -1,0 +1,61 @@
+{
+  "name": "@arshaplus/n8n-nodes-qorfechi",
+  "version": "0.1.0",
+  "description": "n8n nodes for Qorfechi portals: CRM cards and activities, tasks, orders, products, invoices, bookings, tickets, notifications, and a trigger for the portal's events",
+  "license": "MIT",
+  "homepage": "https://github.com/arshaplus/n8n-nodes-qorfechi#readme",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "qorfechi",
+    "crm",
+    "iran",
+    "portal"
+  ],
+  "author": {
+    "name": "Arsha Plus",
+    "email": "arshaplus@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arshaplus/n8n-nodes-qorfechi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arshaplus/n8n-nodes-qorfechi/issues"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease",
+    "sync-objects": "node scripts/sync-objects.mjs",
+    "test": "node --test test/*.test.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/QorfechiApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Qorfechi/Qorfechi.node.js",
+      "dist/nodes/QorfechiTrigger/QorfechiTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "0.58.7",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "release-it": "^19.0.4",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

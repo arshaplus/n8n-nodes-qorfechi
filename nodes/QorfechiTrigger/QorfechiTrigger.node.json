@@ -1,0 +1,10 @@
+{
+	"node": "@arshaplus/n8n-nodes-qorfechi.qorfechiTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Sales", "Productivity"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://github.com/arshaplus/n8n-nodes-qorfechi#credentials" }],
+		"primaryDocumentation": [{ "url": "https://github.com/arshaplus/n8n-nodes-qorfechi#trigger" }]
+	}
+}
