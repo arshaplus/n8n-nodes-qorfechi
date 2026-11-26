@@ -1,5 +1,7 @@
 # Publishes to npm with a provenance statement when a version tag (1.2.3) is pushed, the way n8n requires for
-# community nodes. npm's trusted publishing links this workflow to the package, so no npm token is stored.
+# community nodes. npm's trusted publishing links this workflow to the package, so it signs in with GitHub's
+# OIDC token. npm accepts a trusted publisher only for a package that already exists, so the very first
+# version goes out with the NPM_TOKEN secret, which is removed once trusted publishing is set up.
 name: Publish
 
 on:
@@ -27,3 +29,8 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npm publish --provenance --access public
+        env:
+          # The package's prepublishOnly guard (n8n-node prerelease) lets npm publish run only in a release
+          RELEASE_MODE: 'true'
+          # Empty once the secret is removed; npm then uses trusted publishing
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
