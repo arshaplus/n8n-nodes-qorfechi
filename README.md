@@ -1,5 +1,9 @@
 # @arshaplus/n8n-nodes-qorfechi
 
+[![npm](https://img.shields.io/npm/v/@arshaplus/n8n-nodes-qorfechi)](https://www.npmjs.com/package/@arshaplus/n8n-nodes-qorfechi)
+[![CI](https://github.com/arshaplus/n8n-nodes-qorfechi/actions/workflows/ci.yml/badge.svg)](https://github.com/arshaplus/n8n-nodes-qorfechi/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE.md)
+
 n8n nodes for [Qorfechi](https://qorfechi.com) portals. Use them to work with your portal's CRM, tasks, store,
 bookings, support and notifications from a workflow, and to start a workflow when something happens in the portal.
 

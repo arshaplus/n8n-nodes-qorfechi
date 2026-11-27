@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- README shows the npm version, CI status and license. The first version published through npm's trusted
+  publishing from GitHub Actions, with no npm token.
+
 ## 0.1.1
 
 - The trigger's map of objects to API paths is stored as pairs, so n8n's package scanner no longer reads an object
