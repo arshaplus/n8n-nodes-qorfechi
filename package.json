@@ -1,6 +1,6 @@
 {
   "name": "@arshaplus/n8n-nodes-qorfechi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n nodes for Qorfechi portals: CRM cards and activities, tasks, orders, products, invoices, bookings, tickets, notifications, and a trigger for the portal's events",
   "license": "MIT",
   "homepage": "https://github.com/arshaplus/n8n-nodes-qorfechi#readme",

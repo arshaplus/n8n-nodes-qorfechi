@@ -12,8 +12,11 @@ import {
 	type IWebhookResponseData,
 	type JsonObject,
 } from 'n8n-workflow';
-import OBJECT_PATHS from './objects.json';
+import OBJECTS from './objects.json';
 import { signatureMatches } from './signature';
+
+// object → API path (under /api/v1) that reads one record; a {placeholder} takes the event's parent_id
+const OBJECT_PATHS = new Map(OBJECTS as [string, string][]);
 
 // Retries of one event keep its webhook-id; this many recent ids are kept to drop repeats
 const SEEN_IDS = 50;
@@ -224,7 +227,7 @@ export class QorfechiTrigger implements INodeType {
 			data: event,
 		};
 
-		const path = (OBJECT_PATHS as Record<string, string>)[String(event.object ?? '')];
+		const path = OBJECT_PATHS.get(String(event.object ?? ''));
 		if (options.fetchRecord !== false && path && event.id && !String(payload.type).endsWith('.deleted')) {
 			const parent = /\{[^}]+\}/.test(path);
 			if (!parent || event.parent_id) {

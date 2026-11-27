@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- The trigger's map of objects to API paths is stored as pairs, so n8n's package scanner no longer reads an object
+  name such as academy_certificate as a hard-coded secret. Nothing changes for workflows.
+
 ## 0.1.0
 
 - Qorfechi node: CRM cards, activities and contacts; tasks with comments; orders, products and invoices; bookings;
