@@ -1,16 +1,14 @@
 import type { INodeProperties } from 'n8n-workflow';
-import { body, idField, listOperation, lookup, operation, operationField, pagingFields, query, show, UPDATED_AFTER } from '../helpers';
+import { body, idField, listOperation, operation, operationField, pagingFields, query, show, UPDATED_AFTER } from '../helpers';
 
 const R = 'crmActivity';
-
-const activityType = lookup('/crm/activity-types', '={{ $responseItem.title }}');
 
 const sharedFields: INodeProperties[] = [
 	{
 		displayName: 'Activity Type Name or ID',
 		name: 'activity_type_id',
 		type: 'options',
-		typeOptions: { loadOptions: activityType },
+		typeOptions: { loadOptionsMethod: 'getActivityTypes' },
 		default: '',
 		description:
 			'Call, meeting, message… from the portal\'s list. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',

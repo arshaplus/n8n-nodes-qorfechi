@@ -1,5 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
-import { body, idField, listOperation, lookup, operation, operationField, pagingFields, query, show, UPDATED_AFTER } from '../helpers';
+import { body, idField, listOperation, operation, operationField, pagingFields, query, show, UPDATED_AFTER } from '../helpers';
 
 /**
  * Bookings, support tickets and the portal's notification center (approved SMS, Bale and Telegram templates)
@@ -190,9 +190,6 @@ export const ticketProperties: INodeProperties[] = [
 	},
 ];
 
-// The templates list is not paged (no limit parameter)
-const template = lookup('/notification-templates', '={{ $responseItem.title }}', '={{ $responseItem.key }}', {}, false);
-
 export const notificationProperties: INodeProperties[] = [
 	operationField(
 		NOTIFICATION,
@@ -207,7 +204,7 @@ export const notificationProperties: INodeProperties[] = [
 		displayName: 'Template Name or ID',
 		name: 'template',
 		type: 'options',
-		typeOptions: { loadOptions: template },
+		typeOptions: { loadOptionsMethod: 'getTemplates' },
 		required: true,
 		default: '',
 		description:

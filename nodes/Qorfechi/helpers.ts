@@ -131,30 +131,6 @@ export function query(property: string, value?: string): INodePropertyRouting {
 	return { send: value ? { type: 'query', property, value } : { type: 'query', property } };
 }
 
-/**
- * A dropdown filled from a list endpoint of the portal: label and value come from each row
- */
-export function lookup(
-	url: string,
-	label: string,
-	value = '={{ $responseItem.id }}',
-	qs: Record<string, string | number> = {},
-	paged = true,
-) {
-	return {
-		routing: {
-			request: { method: 'GET' as const, url, qs: paged ? { limit: 100, ...qs } : qs },
-			output: {
-				postReceive: [
-					DATA,
-					{ type: 'setKeyValue' as const, properties: { name: label, value } },
-					{ type: 'sort' as const, properties: { key: 'name' } },
-				],
-			},
-		},
-	};
-}
-
 export const PRIORITY_OPTIONS: INodePropertyOptions[] = [
 	{ name: 'Low', value: 0 },
 	{ name: 'Normal', value: 1 },

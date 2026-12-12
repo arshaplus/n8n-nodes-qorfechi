@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3
+
+- Dropdowns load in the AI Agent tool form (Qorfechi Tool): CRM stages and lost reasons, activity types, projects,
+  team members and notification templates answered "Invalid URL" there, because n8n builds the tool form without the
+  node's credential and base URL for declarative lists. They are now methods that read the credential themselves.
+  Values and labels stay the same, so workflows need no change.
+
 ## 0.1.2
 
 - README shows the npm version, CI status and license. The first version published through npm's trusted

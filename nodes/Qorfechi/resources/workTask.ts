@@ -1,11 +1,7 @@
 import type { INodeProperties } from 'n8n-workflow';
-import { body, idField, listOperation, lookup, operation, operationField, pagingFields, PRIORITY_OPTIONS, query, show, UPDATED_AFTER } from '../helpers';
+import { body, idField, listOperation, operation, operationField, pagingFields, PRIORITY_OPTIONS, query, show, UPDATED_AFTER } from '../helpers';
 
 const R = 'workTask';
-
-const project = lookup('/work/projects', '={{ $responseItem.team_title || ("Project #" + $responseItem.id) }}', '={{ $responseItem.id }}', { is_completed: 'false' });
-const member = lookup('/work/team-members', '={{ $responseItem.name }}', '={{ $responseItem.id }}', { project_id: '={{ $parameter.projectId }}' });
-const anyMember = lookup('/work/team-members', '={{ $responseItem.name }}');
 
 const STATUS_HINT =
 	'Column of the project\'s board. The usual ones are below; a project with its own columns takes their keys through an expression. Done means the task is finished.';
@@ -18,13 +14,14 @@ const STATUS_OPTIONS = [
 	{ name: 'Done', value: 'DONE' },
 ];
 
-const taskFields = (assignee: typeof member): INodeProperties[] => [
+// The assignee list: the chosen project's team on create, every team member on update
+const taskFields = (assignee: 'getProjectMembers' | 'getMembers'): INodeProperties[] => [
 	{ displayName: 'Description', name: 'description', type: 'string', typeOptions: { rows: 4 }, default: '', routing: body('description') },
 	{
 		displayName: 'Assignee Name or ID',
 		name: 'assignee_id',
 		type: 'options',
-		typeOptions: { loadOptions: assignee, loadOptionsDependsOn: ['projectId'] },
+		typeOptions: { loadOptionsMethod: assignee, loadOptionsDependsOn: ['projectId'] },
 		default: '',
 		description:
 			'Who does it; they get a notification. Needs the scope work.tasks:assign. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
@@ -59,7 +56,7 @@ export const workTaskProperties: INodeProperties[] = [
 		displayName: 'Project Name or ID',
 		name: 'projectId',
 		type: 'options',
-		typeOptions: { loadOptions: project },
+		typeOptions: { loadOptionsMethod: 'getProjects' },
 		required: true,
 		default: '',
 		description:
@@ -87,7 +84,7 @@ export const workTaskProperties: INodeProperties[] = [
 		default: {},
 		displayOptions: show(R, ['create']),
 		options: [
-			...taskFields(member),
+			...taskFields('getProjectMembers'),
 			{
 				displayName: 'External ID',
 				name: 'external_id',
@@ -116,7 +113,7 @@ export const workTaskProperties: INodeProperties[] = [
 		displayOptions: show(R, ['update']),
 		options: [
 			{ displayName: 'Title', name: 'title', type: 'string', default: '', routing: body('title') },
-			...taskFields(anyMember),
+			...taskFields('getMembers'),
 			{
 				displayName: 'Status Reason',
 				name: 'status_reason',
@@ -175,7 +172,7 @@ export const workTaskProperties: INodeProperties[] = [
 				displayName: 'Project Name or ID',
 				name: 'project_id',
 				type: 'options',
-				typeOptions: { loadOptions: project },
+				typeOptions: { loadOptionsMethod: 'getProjects' },
 				default: '',
 				description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
 				routing: query('project_id'),

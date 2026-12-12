@@ -5,6 +5,7 @@ import { crmActivityProperties } from './resources/crmActivity';
 import { crmCaseProperties } from './resources/crmCase';
 import { crmContactProperties } from './resources/crmContact';
 import { workTaskProperties } from './resources/workTask';
+import { loadOptions } from './options';
 
 export class Qorfechi implements INodeType {
 	description: INodeTypeDescription = {
@@ -56,4 +57,6 @@ export class Qorfechi implements INodeType {
 			...notificationProperties,
 		],
 	};
+
+	methods = { loadOptions };
 }

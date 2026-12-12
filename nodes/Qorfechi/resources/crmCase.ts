@@ -3,7 +3,6 @@ import {
 	body,
 	idField,
 	listOperation,
-	lookup,
 	operation,
 	operationField,
 	pagingFields,
@@ -15,9 +14,6 @@ import {
 } from '../helpers';
 
 const R = 'crmCase';
-
-const stage = lookup('/crm/pipeline-stages', '={{ $responseItem.pipeline_title }} → {{ $responseItem.title }}');
-const lostReason = lookup('/crm/lost-reasons', '={{ $responseItem.title }}', '={{ $responseItem.title }}', { is_active: 'true' });
 
 /**
  * Fields a card takes on create and update; the stage carries its pipeline, so no separate pipeline is asked
@@ -36,7 +32,7 @@ const cardFields = (forUpdate: boolean): INodeProperties[] => [
 					displayName: 'Stage Name or ID',
 					name: 'stage_id',
 					type: 'options' as const,
-					typeOptions: { loadOptions: stage },
+					typeOptions: { loadOptionsMethod: 'getStages' },
 					default: '',
 					description:
 						'Moves the card. A stage the pipeline locks answers with the reason. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
@@ -61,7 +57,7 @@ const cardFields = (forUpdate: boolean): INodeProperties[] => [
 		displayName: 'Lost Reason Name or ID',
 		name: 'lost_reason',
 		type: 'options',
-		typeOptions: { loadOptions: lostReason },
+		typeOptions: { loadOptionsMethod: 'getLostReasons' },
 		default: '',
 		description:
 			'Why the card was lost, from the portal\'s list. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
@@ -137,7 +133,7 @@ export const crmCaseProperties: INodeProperties[] = [
 		displayName: 'Stage Name or ID',
 		name: 'stage_id',
 		type: 'options',
-		typeOptions: { loadOptions: stage },
+		typeOptions: { loadOptionsMethod: 'getStages' },
 		required: true,
 		default: '',
 		description:
@@ -224,7 +220,7 @@ export const crmCaseProperties: INodeProperties[] = [
 				displayName: 'Stage Name or ID',
 				name: 'stage_id',
 				type: 'options',
-				typeOptions: { loadOptions: stage },
+				typeOptions: { loadOptionsMethod: 'getStages' },
 				default: '',
 				description:
 					'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
