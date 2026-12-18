@@ -87,4 +87,12 @@ export const loadOptions = {
 	async getTemplates(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
 		return toOptions(await rows.call(this, '/notification-templates', {}, false), title, (row) => String(row.key));
 	},
+
+	// Sub-categories are labelled with their parent, as two branches may use the same title
+	async getBlogCategories(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
+		const categories = await rows.call(this, '/blog/categories');
+		const titles = new Map(categories.map((row) => [row.id, title(row)]));
+
+		return toOptions(categories, (row) => (titles.has(row.parent_id) ? `${titles.get(row.parent_id)} → ${title(row)}` : title(row)), id);
+	},
 };

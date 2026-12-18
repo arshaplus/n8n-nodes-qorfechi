@@ -2,7 +2,7 @@
 	"node": "@arshaplus/n8n-nodes-qorfechi.qorfechi",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
-	"categories": ["Sales", "Productivity", "Communication"],
+	"categories": ["Sales", "Marketing & Content", "Productivity", "Communication"],
 	"resources": {
 		"credentialDocumentation": [{ "url": "https://github.com/arshaplus/n8n-nodes-qorfechi#credentials" }],
 		"primaryDocumentation": [{ "url": "https://github.com/arshaplus/n8n-nodes-qorfechi#operations" }]

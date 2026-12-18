@@ -1,4 +1,5 @@
 import type {
+	IDataObject,
 	IDisplayOptions,
 	INodeProperties,
 	INodePropertyOptions,
@@ -53,6 +54,9 @@ export function operation(
 	};
 }
 
+const PAGE_QUERY =
+	'={{ Object.assign({}, $request.qs, { limit: 100 }, $response.body && $response.body.meta && $response.body.meta.next_cursor ? { cursor: $response.body.meta.next_cursor } : {}) }}';
+
 /**
  * A list: one page with «Limit», or every page with «Return All» (cursor pagination, 100 rows a page)
  */
@@ -66,10 +70,9 @@ export function listOperation(name: string, action: string, description: string,
 				properties: {
 					continue: '={{ !!($response.body && $response.body.meta && $response.body.meta.has_more) }}',
 					request: {
-						qs: {
-							limit: 100,
-							cursor: '={{ $response.body && $response.body.meta ? $response.body.meta.next_cursor : undefined }}',
-						},
+						// n8n puts this qs in place of the request's own, so the filters are carried over here
+						// (an expression that gives the object; the type knows only a plain object)
+						qs: PAGE_QUERY as unknown as IDataObject,
 					},
 				},
 			},

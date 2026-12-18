@@ -1,4 +1,5 @@
 import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
+import { blogCategoryProperties, blogCommentProperties, blogPostProperties } from './resources/blog';
 import { bookingProperties, notificationProperties, ticketProperties } from './resources/services';
 import { invoiceProperties, orderProperties, productProperties } from './resources/commerce';
 import { crmActivityProperties } from './resources/crmActivity';
@@ -15,7 +16,7 @@ export class Qorfechi implements INodeType {
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{ $parameter.operation + ": " + $parameter.resource }}',
-		description: 'Work with your Qorfechi portal: CRM, tasks, orders, products, bookings, tickets and notifications',
+		description: 'Work with your Qorfechi portal: CRM, tasks, orders, products, blog, bookings, tickets and notifications',
 		defaults: { name: 'Qorfechi' },
 		usableAsTool: true,
 		inputs: [NodeConnectionTypes.Main],
@@ -32,6 +33,9 @@ export class Qorfechi implements INodeType {
 				type: 'options',
 				noDataExpression: true,
 				options: [
+					{ name: 'Blog Category', value: 'blogCategory' },
+					{ name: 'Blog Comment', value: 'blogComment' },
+					{ name: 'Blog Post', value: 'blogPost' },
 					{ name: 'Booking', value: 'booking' },
 					{ name: 'CRM Activity', value: 'crmActivity' },
 					{ name: 'CRM Card', value: 'crmCase' },
@@ -52,6 +56,9 @@ export class Qorfechi implements INodeType {
 			...orderProperties,
 			...productProperties,
 			...invoiceProperties,
+			...blogPostProperties,
+			...blogCategoryProperties,
+			...blogCommentProperties,
 			...bookingProperties,
 			...ticketProperties,
 			...notificationProperties,

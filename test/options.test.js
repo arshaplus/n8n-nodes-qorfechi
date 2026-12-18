@@ -81,6 +81,22 @@ test('each list asks its own endpoint and filter, and takes its own label and va
 	}
 });
 
+test('a blog sub-category is labelled with its parent', async () => {
+	const ctx = context([
+		{ id: 1, parent_id: null, title: 'Guides' },
+		{ id: 2, parent_id: 1, title: 'Getting started' },
+		{ id: 3, parent_id: 99, title: 'Its parent is on another page' },
+	]);
+
+	assert.deepEqual(await node.methods.loadOptions.getBlogCategories.call(ctx), [
+		{ name: 'Guides', value: 1 },
+		{ name: 'Guides → Getting started', value: 2 },
+		{ name: 'Its parent is on another page', value: 3 },
+	]);
+	assert.equal(ctx.requests[0].url, 'https://shop.example.ir/api/v1/blog/categories');
+	assert.deepEqual(ctx.requests[0].qs, { limit: 100 });
+});
+
 test('the assignee list follows the chosen project, and lists everyone while none is chosen', async () => {
 	const chosen = context([{ id: 2, name: 'Sara Rahimi' }], { projectId: 1 });
 	await node.methods.loadOptions.getProjectMembers.call(chosen);

@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE.md)
 
 n8n nodes for [Qorfechi](https://qorfechi.com) portals. Use them to work with your portal's CRM, tasks, store,
-bookings, support and notifications from a workflow, and to start a workflow when something happens in the portal.
+blog, bookings, support and notifications from a workflow, and to start a workflow when something happens in the portal.
 
 - **Qorfechi**: reads and changes records of the portal. It also works as a tool of an n8n AI Agent.
 - **Qorfechi Trigger**: starts a workflow on the portal's events, such as a new lead, a paid order or a finished task.
@@ -37,7 +37,7 @@ When you save it, n8n checks the key against the portal's `GET /api/v1/key`, whi
   automations → Connect an assistant or automation**, pick **n8n**, keep the **Automation** role and copy the key.
   The key gets its own user, never sees contacts' phone numbers or emails, cannot delete anything, and can be
   disconnected in one click.
-- **For orders, products, invoices, bookings, tickets and notifications:** open **Connections and channels → API
+- **For orders, products, invoices, the blog, bookings, tickets and notifications:** open **Connections and channels → API
   keys** and make a key with the scopes of the resources you use (table below).
 
 Start with a test key (`qc_test_…`) while you build: it checks everything and writes nothing.
@@ -53,6 +53,9 @@ Start with a test key (`qc_test_…`) while you build: it checks everything and 
 | Order | Get, Get Many | `orders:read` |
 | Product | Create or Update (by product code), Get, Get Many, Update | `products:read`, `products:write` |
 | Invoice | Get, Get Many | `invoices:read` |
+| Blog Post | Create, Get, Get Many, Update (publish, schedule, take off the portal) | `blog.posts:read`, `blog.posts:write`; `blog.categories:read` for the category list |
+| Blog Category | Create, Get, Get Many, Update | `blog.categories:read`, `blog.categories:write` |
+| Blog Comment | Get, Get Many, Update (approve, hide, answer) | `blog.comments:read`, `blog.comments:write` |
 | Booking | Get, Get Many, Update (confirm, cancel, mark arrived) | `booking.bookings:read`, `booking.bookings:write` |
 | Ticket | Create, Get, Get Many, Update, Add Message | `support.tickets:read`, `support.tickets:write` |
 | Notification | Send (an approved SMS, Bale or Telegram template), Get | `notifications:read`, `notifications:write` |
@@ -68,6 +71,12 @@ Good to know:
 
 - **Task → Create** takes an **External ID**. Run the same workflow twice with the same ID and you still get one
   task: the portal answers `409` with the first one.
+- **Blog Post → Create** keeps the post unpublished unless **Status** is Published, so a person can check it first. A
+  Published post with a **Publish At** ahead is scheduled, when the portal's plan has scheduling.
+- A post's body is HTML. For Markdown, such as an AI model's answer, put n8n's **Markdown** node before it.
+- A post's **Tags** and **Categories** replace the ones it has; leave the field out to keep them.
+- Blog texts are saved in the credential's language. On a portal with several languages, **Text Language** writes
+  another one and leaves the rest as they are.
 - Errors come back with the portal's own reason, such as a locked stage or a task that waits for another one.
 - Dates are sent as you enter them. Without a time zone the portal reads them in its own time zone (Tehran).
 
@@ -106,6 +115,10 @@ same id, and **Drop Repeats** skips it.
   is `done` → Telegram.
 - **Paid order → sheet and SMS:** Qorfechi Trigger (`order.paid`) → Google Sheets: Append → Qorfechi: Notification →
   Send (template `order_paid`, the customer's mobile).
+- **Article draft by AI:** Schedule → AI Agent (write the article) → Markdown (to HTML) → Qorfechi: Blog Post → Create
+  (Status Unpublished) → Telegram (a message to the editor with the post's title).
+- **New post → channel:** Qorfechi Trigger (`blog_post.created`) → IF `{{ $json.record.publish_state }}` is `published` →
+  Telegram (title and `{{ $json.record.url }}`).
 - **Nightly report:** Schedule → Qorfechi: CRM Card → Get Many (Updated After yesterday, Return All) → Email.
 
 ## Limits

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- Blog: create, read, list and update posts (body as HTML, featured image from an address, categories, tags, SEO texts,
+  publishing and scheduling), create and edit categories, and approve or answer comments. A new post stays unpublished
+  unless the workflow publishes it. Text Language writes the texts of one language of a multilingual portal.
+- Fixed: **Return All** now keeps the filters and the sort. Before, every Get Many with Return All on ignored them and
+  answered all rows, in every resource. A workflow that worked around this still works, and gets only the filtered rows.
+
 ## 0.1.3
 
 - Dropdowns load in the AI Agent tool form (Qorfechi Tool): CRM stages and lost reasons, activity types, projects,
